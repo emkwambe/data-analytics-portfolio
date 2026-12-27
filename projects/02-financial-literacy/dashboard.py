@@ -1,7 +1,9 @@
 """
 Financial Literacy-Debt Nexus Dashboard
 ========================================
-Interactive Streamlit dashboard for exploring the analysis results.
+Interactive Streamlit dashboard demonstrating the analysis layout.
+PLACEHOLDER VALUES: the committed knowledge_gap_analysis.csv holds hard-coded
+placeholder values, not survey responses and not the output of complete_analysis.py.
 
 Run with: streamlit run dashboard.py
 
@@ -55,12 +57,12 @@ st.markdown("""
 
 @st.cache_data
 def load_data():
-    """Load analysis results."""
+    """Load chart values (the committed file holds placeholders, not analysis output)."""
     try:
         gap_results = pd.read_csv('knowledge_gap_analysis.csv')
         return gap_results
     except FileNotFoundError:
-        # Create sample data
+        # Hard-coded placeholder values, not analysis output
         gap_results = pd.DataFrame({
             'Knowledge Area': ['Compound Interest', 'Inflation', 'Bond Prices', 
                               'Mortgage Terms', 'Risk Diversification', 'Stock Knowledge', 'Numeracy'],
@@ -75,7 +77,7 @@ def load_data():
 def main():
     # Header
     st.markdown('<p class="main-header">📊 Financial Literacy-Debt Nexus</p>', unsafe_allow_html=True)
-    st.markdown('<p class="sub-header">Which specific knowledge gaps predict debt distress? Analysis of 25,000+ Americans</p>', unsafe_allow_html=True)
+    st.markdown('<p class="sub-header">Comparing knowledge gaps and debt distress: a layout demonstration using placeholder values, not analysis output or survey results</p>', unsafe_allow_html=True)
     st.markdown("---")
     
     # Load data
@@ -86,19 +88,19 @@ def main():
     
     with col1:
         top_gap = df.iloc[0]['Knowledge Area']
-        st.metric("🎯 Highest Impact Gap", top_gap)
+        st.metric("🎯 Highest Risk Ratio Gap (placeholder)", top_gap)
     
     with col2:
         top_ratio = df.iloc[0]['Risk Ratio']
-        st.metric("⚠️ Max Risk Ratio", f"{top_ratio:.2f}x")
+        st.metric("⚠️ Max Risk Ratio (placeholder)", f"{top_ratio:.2f}x")
     
     with col3:
         avg_correct = df['% Correct'].mean()
-        st.metric("📚 Avg Knowledge Score", f"{avg_correct:.0f}%")
+        st.metric("📚 Avg Knowledge Score (placeholder)", f"{avg_correct:.0f}%")
     
     with col4:
         lowest_accuracy = df['% Correct'].min()
-        st.metric("🔴 Lowest Accuracy", f"{lowest_accuracy:.0f}%")
+        st.metric("🔴 Lowest Accuracy (placeholder)", f"{lowest_accuracy:.0f}%")
     
     st.markdown("---")
     
@@ -106,8 +108,8 @@ def main():
     tab1, tab2, tab3, tab4 = st.tabs(["🎯 Risk Impact", "📊 Knowledge Gaps", "🗺️ Priority Matrix", "📋 Data Table"])
     
     with tab1:
-        st.subheader("Impact of Knowledge Gaps on Debt Distress")
-        st.markdown("*How much more likely is someone to be in debt distress if they lack specific financial knowledge?*")
+        st.subheader("Knowledge Gaps and Debt Distress (Placeholder Values)")
+        st.markdown("*Distress rate for wrong answers divided by the rate for right answers (placeholder values)*")
         
         fig = px.bar(
             df.sort_values('Risk Ratio', ascending=True),
@@ -131,14 +133,14 @@ def main():
         
         st.markdown("""
         <div class="insight-box">
-        <strong>💡 Key Insight:</strong> People who cannot correctly answer the Compound Interest 
-        question are 1.75x more likely to be in debt distress compared to those who can. 
-        This suggests compound interest understanding should be a priority for financial education programs.
+        <strong>💡 How to read this:</strong> In the placeholder values, the distress rate for wrong
+        Compound Interest answers is 1.75x the rate for right answers. This is not an analysis
+        result or an observed finding, and does not support a recommendation.
         </div>
         """, unsafe_allow_html=True)
     
     with tab2:
-        st.subheader("Financial Knowledge Quiz Results")
+        st.subheader("Knowledge Questions (Placeholder Values)")
         
         col1, col2 = st.columns(2)
         
@@ -192,8 +194,8 @@ def main():
             st.plotly_chart(fig, use_container_width=True)
     
     with tab3:
-        st.subheader("Intervention Priority Matrix")
-        st.markdown("*Where should financial education efforts focus?*")
+        st.subheader("Intervention Priority Matrix (Placeholder Values)")
+        st.markdown("*How gaps could be ranked, using placeholder values*")
         
         df['Gap Size'] = 100 - df['% Correct']
         
@@ -223,7 +225,7 @@ def main():
         st.plotly_chart(fig, use_container_width=True)
         
         # Priority recommendations
-        st.markdown("### 🎯 Priority Recommendations")
+        st.markdown("### 🎯 Example Ranking (Placeholder Values)")
         
         col1, col2 = st.columns(2)
         with col1:
@@ -241,25 +243,26 @@ def main():
                 st.markdown(f"- 🟡 **{row['Knowledge Area']}**")
     
     with tab4:
-        st.subheader("Complete Analysis Data")
+        st.subheader("Placeholder Data")
         st.dataframe(df, use_container_width=True)
         
         csv = df.to_csv(index=False)
         st.download_button(
-            label="📥 Download CSV",
+            label="📥 Download Placeholder CSV",
             data=csv,
-            file_name="financial_literacy_analysis.csv",
+            file_name="financial_literacy_placeholder_values.csv",
             mime="text/csv"
         )
     
     # Footer
     st.markdown("---")
     st.markdown("""
-    **Data Source:** FINRA National Financial Capability Study 2024  
+    **Data:** Hard-coded placeholder values, not analysis output. The FINRA National Financial Capability Study 2024 is a design reference; no survey responses are used.
+
     **Analysis:** Eddy Mkwambe | [LinkedIn](#) | [GitHub](#)
     
-    *This analysis examines which specific financial knowledge gaps most predict problematic debt behaviors, 
-    providing actionable insights for financial education programs and responsible lending practices.*
+    *This dashboard demonstrates how to compare financial knowledge gaps with debt distress.
+    It does not report findings about generated records or real people.*
     """)
 
 if __name__ == "__main__":

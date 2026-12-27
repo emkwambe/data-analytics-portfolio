@@ -2,11 +2,12 @@
 ================================================================================
 SUBSCRIPTION FATIGUE INDEX: COMPLETE ANALYSIS
 ================================================================================
-Analyzes consumer subscription spending patterns to identify the "fatigue 
-threshold" where subscription load predicts financial stress.
+Demonstrates how to look for a "fatigue threshold" where subscription load is
+associated with financial stress.
 
-Runs end-to-end with realistic sample data based on BLS Consumer Expenditure 
-Survey statistics.
+Runs end-to-end on generated data. The BLS Consumer Expenditure Survey is a
+design reference only; no BLS records are used. The generator builds in the
+link between subscription burden and stress.
 
 Author: Eddy Mkwambe
 Portfolio Project for Analytics/Product Roles
@@ -44,7 +45,7 @@ SUBSCRIPTION_CATEGORIES = {
     'other_subscriptions': {'name': 'Other Subscriptions', 'avg': 25, 'std': 20, 'penetration': 0.30}
 }
 
-# Income brackets (matching BLS categories)
+# Income brackets (assumed values)
 INCOME_BRACKETS = {
     1: {'label': '<$15K', 'avg_annual': 10000, 'pct': 0.10},
     2: {'label': '$15-30K', 'avg_annual': 22500, 'pct': 0.12},
@@ -62,11 +63,11 @@ INCOME_BRACKETS = {
 
 def generate_consumer_data(n=SAMPLE_SIZE):
     """
-    Generate realistic consumer expenditure data based on BLS statistics.
+    Generate consumer records from hard-coded assumptions (no BLS data).
     """
     print("="*70)
     print("GENERATING CONSUMER EXPENDITURE DATA")
-    print("Based on BLS Consumer Expenditure Survey patterns")
+    print("Assumed values; BLS survey is a design reference only")
     print("="*70)
     
     data = []
@@ -317,10 +318,10 @@ def identify_fatigue_threshold(df):
     threshold_midpoint = thresh_df.loc[max_change_idx, 'Burden Midpoint']
     
     print("\n" + "="*60)
-    print(f"⚠️  FATIGUE THRESHOLD IDENTIFIED: {threshold_range} of income")
+    print(f"⚠️  LARGEST STRESS INCREASE (GENERATED DATA): {threshold_range} of income")
     print("="*60)
     print(f"""
-    Analysis shows that financial stress increases most significantly
+    In this generated data, financial stress increases most
     when subscription spending reaches {threshold_midpoint:.0f}% of income.
     
     Before threshold: Stress rate ~ {thresh_df.loc[max_change_idx-1, 'Stress Rate']:.1f}%
@@ -437,24 +438,24 @@ def generate_recommendations(threshold, burden_summary):
     
     print(f"""
     ╔═══════════════════════════════════════════════════════════════════╗
-    ║  KEY FINDINGS: SUBSCRIPTION FATIGUE INDEX                         ║
+    ║  GENERATED-DATA OUTPUT: SUBSCRIPTION FATIGUE INDEX                 ║
     ╠═══════════════════════════════════════════════════════════════════╣
     ║                                                                    ║
-    ║  1. FATIGUE THRESHOLD: {threshold:.0f}% of income                            ║
-    ║     When subscription spending exceeds this level,                ║
-    ║     financial stress increases dramatically.                      ║
+    ║  1. LARGEST INCREASE NEAR {threshold:.0f}% of income                            ║
+    ║     Largest stress increase between bins. This reflects steps      ║
+    ║     built into the generator, not a real-world threshold.          ║
     ║                                                                    ║
     ║  2. SUBSCRIPTION SATURATION                                       ║
-    ║     Average consumer has 5-6 active subscriptions                 ║
-    ║     Young adults (18-30) most subscription-heavy                  ║
+    ║     Generated consumers average 4-5 active subscriptions           ║
+    ║     (adoption rates are assumptions)                               ║
     ║                                                                    ║
     ║  3. INCOME VULNERABILITY                                          ║
-    ║     Lower-income consumers spend MORE of their income on          ║
-    ║     subscriptions (higher burden) despite lower absolute $        ║
+    ║     Lower-income generated records show higher burden              ║
+    ║     because costs vary little with income in the generator         ║
     ║                                                                    ║
     ╚═══════════════════════════════════════════════════════════════════╝
     
-    BUSINESS APPLICATIONS (Mastercard):
+    POSSIBLE APPLICATIONS, IF VALIDATED ON REAL DATA (Mastercard):
     
     1. PRODUCT OPPORTUNITY: Subscription Management Dashboard
        - Aggregate view of all recurring charges
@@ -463,7 +464,7 @@ def generate_recommendations(threshold, burden_summary):
     
     2. RISK INDICATOR
        - Subscription burden as credit risk signal
-       - High burden (>10%) correlates with payment stress
+       - Test whether high burden (>10%) relates to payment stress
        - Could inform credit decisions/limits
     
     3. CUSTOMER ENGAGEMENT
@@ -486,7 +487,7 @@ def main():
     print("\n")
     print("╔" + "═"*68 + "╗")
     print("║" + " "*20 + "SUBSCRIPTION FATIGUE INDEX" + " "*22 + "║")
-    print("║" + " "*12 + "When Does Subscription Load Cause Financial Stress?" + " "*5 + "║")
+    print("║" + " "*12 + "Comparing Subscription Load and Financial Stress   " + " "*5 + "║")
     print("╚" + "═"*68 + "╝")
     print("\n")
     

@@ -1,12 +1,12 @@
 """
 Small Business Payment Velocity Index
 ======================================
-Builds a leading economic indicator based on small business payment patterns.
+Tests whether a small business payment index leads employment changes.
 
 Author: Eddy Mkwambe
 Purpose: Portfolio project for analytics/product roles
 
-Data Sources:
+Optional input files (not included; if missing, sample data is generated):
 - Census Small Business Pulse Survey: https://portal.census.gov/pulse/data/
 - BLS Employment Data (for validation): https://www.bls.gov/data/
 
@@ -212,7 +212,7 @@ def test_leading_indicator(health_scores, employment_data):
     """Test if Payment Health Score leads employment changes."""
     
     print("\n" + "="*60)
-    print("LEADING INDICATOR VALIDATION")
+    print("LAG TEST")
     print("="*60)
     
     # Merge datasets
@@ -256,7 +256,7 @@ def test_leading_indicator(health_scores, employment_data):
     # Identify best leading period
     if len(results_df) > 0:
         best = results_df.loc[results_df['correlation'].abs().idxmax()]
-        print(f"\n📊 BEST LEADING INDICATOR: {int(best['lag_days'])} days")
+        print(f"\n📊 STRONGEST TESTED LAG: {int(best['lag_days'])} days")
         print(f"   Correlation: {best['correlation']:.3f}")
         print(f"   P-value: {best['p_value']:.4f}")
     
@@ -368,11 +368,11 @@ def main():
     
     # Summary
     print("\n" + "="*60)
-    print("KEY FINDINGS")
+    print("SUMMARY")
     print("="*60)
     
     print("""
-    The Payment Health Score shows potential as a leading economic indicator:
+    What this script demonstrates (sample data is generated if files are missing):
     
     1. METHODOLOGY
        - Composite of 4 SBPS indicators
@@ -380,17 +380,15 @@ def main():
        - Payment delays (25%), Closure expectations (20%)
     
     2. GEOGRAPHIC VARIATION
-       - Significant state-level differences in payment health
-       - Can identify regions at higher economic risk
+       - Compares payment health across states
+       - Differences in generated data are not real conditions
     
-    3. LEADING INDICATOR POTENTIAL
-       - Correlation with future employment changes
-       - 60-90 day lead time typical
+    3. LAG TEST
+       - Correlates the score with later employment changes
+       - Does not establish a lead time or forecasting capability
     
     4. PRODUCT OPPORTUNITY
-       - Mastercard has real-time payment data at scale
-       - Could build this indicator with proprietary data
-       - Thought leadership + product development opportunity
+       - Would require real payment data and out-of-sample validation
     """)
     
     if lag_results is not None:

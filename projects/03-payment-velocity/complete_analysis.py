@@ -2,11 +2,13 @@
 ================================================================================
 SMALL BUSINESS PAYMENT VELOCITY INDEX: COMPLETE ANALYSIS
 ================================================================================
-Builds a leading economic indicator based on small business payment patterns
-to predict employment changes 60-90 days ahead.
+Demonstrates how to build a payment health index and test whether it leads
+employment changes.
 
-Runs end-to-end with realistic sample data based on Census Small Business 
-Pulse Survey and Fed Small Business Credit Survey patterns.
+Runs end-to-end on generated payment and employment data. The Census Small
+Business Pulse Survey and Fed Small Business Credit Survey are design
+references only; no records from them are used. The results do not establish a
+leading indicator, and out-of-sample testing is not implemented.
 
 Author: Eddy Mkwambe
 Portfolio Project for Analytics/Product Roles
@@ -72,12 +74,12 @@ SECTORS = {
 
 def generate_sbps_data():
     """
-    Generate realistic Small Business Pulse Survey data.
+    Generate small business payment data from hard-coded assumptions.
     Includes payment health indicators and economic outcomes.
     """
     print("="*70)
-    print("GENERATING SMALL BUSINESS PULSE SURVEY DATA")
-    print("Based on Census SBPS and Fed SBCS patterns")
+    print("GENERATING SMALL BUSINESS PAYMENT DATA")
+    print("Assumed values; Census SBPS and Fed SBCS are design references only")
     print("="*70)
     
     dates = pd.date_range(start=START_DATE, end=END_DATE, freq='MS')
@@ -143,9 +145,9 @@ def generate_sbps_data():
     return df
 
 def generate_employment_data():
-    """Generate employment data for validation (lagged outcome)."""
+    """Generate employment data for the lag test (no lag is built in)."""
     print("\n" + "="*70)
-    print("GENERATING EMPLOYMENT DATA FOR VALIDATION")
+    print("GENERATING EMPLOYMENT DATA FOR THE LAG TEST")
     print("="*70)
     
     dates = pd.date_range(start=START_DATE, end=END_DATE, freq='MS')
@@ -157,7 +159,7 @@ def generate_employment_data():
         prev_emp = base_emp
         
         for i, date in enumerate(dates):
-            # Employment change correlated with health (lagged)
+            # Employment change (no lagged link to payment health)
             months_from_start = (date.year - 2022) * 12 + date.month
             
             # Economic recovery pattern
@@ -371,7 +373,7 @@ def merge_and_analyze_leading_indicator(metro_monthly, employment_df):
     
     results_df = pd.DataFrame(lag_results)
     
-    print("\nPayment Health Score as Leading Indicator of Employment:")
+    print("\nPayment Health Score vs. Later Employment Change (generated data):")
     print("-"*70)
     print(results_df.to_string(index=False))
     
@@ -379,20 +381,22 @@ def merge_and_analyze_leading_indicator(metro_monthly, employment_df):
     best = results_df.loc[results_df['Correlation'].abs().idxmax()]
     
     print(f"\n" + "="*60)
-    print(f"📊 OPTIMAL LEAD TIME: {int(best['Lead Time (months)'])} months")
+    print(f"📊 STRONGEST TESTED LAG: {int(best['Lead Time (months)'])} months")
     print("="*60)
     print(f"""
-    The Payment Health Score has the strongest predictive power
-    for employment changes {int(best['Lead Time (months)'])} months ahead.
+    Among the lags tested, the correlation with employment change
+    is largest in size at {int(best['Lead Time (months)'])} months.
     
     Correlation: {best['Correlation']:.3f}
     R-squared:   {best['R-squared']:.3f}
     P-value:     {best['P-value']:.6f}
     
     Interpretation:
-    A 1-point increase in Payment Health Score predicts a
-    {best['Coefficient']:.4f} percentage point increase in
+    A 1-point higher Payment Health Score is associated with a
+    {best['Coefficient']:.4f} percentage point difference in
     employment growth {int(best['Lead Time (months)'])} months later.
+    Both series are generated, so this does not establish a leading
+    indicator or say anything about real economic behavior.
     """)
     
     return results_df, merged
@@ -433,28 +437,27 @@ def generate_recommendations(lag_results, sector_summary):
     
     print(f"""
     ╔═══════════════════════════════════════════════════════════════════╗
-    ║  KEY FINDINGS: PAYMENT VELOCITY INDEX                             ║
+    ║  GENERATED-DATA OUTPUT: PAYMENT VELOCITY INDEX                     ║
     ╠═══════════════════════════════════════════════════════════════════╣
     ║                                                                    ║
-    ║  1. LEADING INDICATOR VALIDATED                                   ║
-    ║     Payment Health Score predicts employment changes              ║
-    ║     {int(best_lag)} months in advance with significant correlation.           ║
+    ║  1. NO USEFUL LEAD FOUND                                           ║
+    ║     Strongest tested lag: {int(best_lag)} months, with a weak correlation.       ║
+    ║     This does not establish a leading indicator.                   ║
     ║                                                                    ║
     ║  2. SECTOR DISPARITIES                                            ║
     ║     {best_sector:20s} - Strongest payment health              ║
     ║     {worst_sector:20s} - Weakest payment health              ║
     ║                                                                    ║
     ║  3. GEOGRAPHIC VARIATION                                          ║
-    ║     Significant metro-level differences in payment health         ║
-    ║     Tech hubs outperform; manufacturing centers lag               ║
+    ║     Metro and sector differences reflect generator assumptions,    ║
+    ║     not local conditions                                           ║
     ║                                                                    ║
     ╚═══════════════════════════════════════════════════════════════════╝
     
-    BUSINESS APPLICATIONS (Mastercard):
+    POSSIBLE APPLICATIONS, IF VALIDATED ON REAL DATA (Mastercard):
     
     1. PROPRIETARY ECONOMIC INDICATOR
-       - Mastercard has REAL payment velocity data at massive scale
-       - Could build superior version of this index
+       - Would require real payment data and out-of-sample validation
        - Potential Fed/Treasury partnership for economic monitoring
     
     2. CREDIT RISK SIGNALS
@@ -472,14 +475,9 @@ def generate_recommendations(lag_results, sector_summary):
        - Position Mastercard as economic insight leader
        - Media coverage and analyst attention
     
-    DATA ADVANTAGE:
-    This analysis uses survey data with ~500 responses per metro/month.
-    Mastercard processes MILLIONS of B2B transactions daily.
-    
-    The same methodology applied to actual transaction data would be:
-    - More accurate (actual payments vs. survey responses)
-    - More timely (real-time vs. monthly surveys)
-    - More granular (individual business level possible)
+    DATA LIMITATION:
+    This analysis uses generated data, not survey responses or transactions.
+    The index would need to be rebuilt and tested on real data before use.
     """)
 
 # ============================================================================
@@ -491,7 +489,7 @@ def main():
     print("\n")
     print("╔" + "═"*68 + "╗")
     print("║" + " "*15 + "SMALL BUSINESS PAYMENT VELOCITY INDEX" + " "*14 + "║")
-    print("║" + " "*10 + "A Leading Indicator for Economic Activity" + " "*17 + "║")
+    print("║" + " "*10 + "Testing a Lag Method Using Generated Data" + " "*17 + "║")
     print("╚" + "═"*68 + "╝")
     print("\n")
     
@@ -543,17 +541,15 @@ def main():
     best = lag_results.loc[lag_results['Correlation'].abs().idxmax()]
     print(f"""
     ╔═══════════════════════════════════════════════════════════════════╗
-    ║  KEY FINDING                                                       ║
+    ║  SUMMARY (GENERATED DATA)                                          ║
     ╠═══════════════════════════════════════════════════════════════════╣
     ║                                                                    ║
-    ║  The Payment Health Score leads employment changes by             ║
-    ║  {int(best['Lead Time (months)'])} MONTHS with correlation of {best['Correlation']:.3f}.                       ║
+    ║  No useful lead found. Strongest tested lag:                       ║
+    ║  {int(best['Lead Time (months)'])} months, with correlation of {best['Correlation']:.3f}.                          ║
     ║                                                                    ║
-    ║  This validates the concept of payment velocity as a              ║
-    ║  leading economic indicator.                                      ║
-    ║                                                                    ║
-    ║  With Mastercard's actual transaction data, this could be         ║
-    ║  a proprietary, real-time economic forecasting tool.              ║
+    ║  This does not establish payment velocity as a leading             ║
+    ║  economic indicator, and it is not evidence about the              ║
+    ║  real economy. Out-of-sample testing is not implemented.           ║
     ║                                                                    ║
     ╚═══════════════════════════════════════════════════════════════════╝
     """)

@@ -1,9 +1,10 @@
 """
 Financial Literacy Dashboard Visualizations
 ============================================
-Creates publication-ready visualizations for the Financial Literacy-Debt Nexus analysis.
-
-Run after: financial_literacy_analysis.py
+Creates demonstration charts for the Financial Literacy-Debt Nexus project.
+PLACEHOLDER VALUES: the committed knowledge_gap_analysis.csv holds hard-coded
+placeholder values, not survey responses and not the output of complete_analysis.py.
+The charts are layout demonstrations, not findings about generated or real records.
 
 Dependencies:
     pip install pandas matplotlib seaborn plotly
@@ -41,7 +42,7 @@ def create_knowledge_gap_heatmap(gap_results):
                 center=data.values.mean(), ax=ax,
                 cbar_kws={'label': 'Debt Distress Rate (%)'})
     
-    ax.set_title('Knowledge Gaps and Debt Distress\n', fontsize=14, fontweight='bold', color=PRIMARY)
+    ax.set_title('Knowledge Gaps and Debt Distress (Placeholder Values, Not Findings)\n', fontsize=14, fontweight='bold', color=PRIMARY)
     ax.set_xlabel('\nKnowledge Status', fontsize=11)
     ax.set_ylabel('')
     
@@ -70,7 +71,7 @@ def create_risk_ratio_chart(gap_results):
                 f'{val:.2f}x', va='center', fontsize=10, fontweight='bold')
     
     ax.set_xlabel('\nRisk Ratio (Distress Rate Wrong ÷ Distress Rate Right)', fontsize=11)
-    ax.set_title('Impact of Knowledge Gaps on Debt Distress\n"How much more likely to be distressed if you got this wrong?"', 
+    ax.set_title('Knowledge Gaps and Debt Distress\nPlaceholder Values, Not Analysis or Survey Results',
                  fontsize=12, fontweight='bold', color=PRIMARY)
     ax.set_xlim(0, max(data['Risk Ratio']) * 1.2)
     
@@ -97,8 +98,8 @@ def create_accuracy_chart(gap_results):
     
     ax.axvline(x=50, color='gray', linestyle='--', linewidth=1, alpha=0.5)
     
-    ax.set_xlabel('\nPercentage of Respondents Answering Correctly', fontsize=11)
-    ax.set_title('Financial Knowledge Quiz Results\nNational Financial Capability Study 2024', 
+    ax.set_xlabel('\nPercentage Answering Correctly', fontsize=11)
+    ax.set_title('Financial Knowledge Questions\nPlaceholder Values, Not Analysis or Survey Results',
                  fontsize=12, fontweight='bold', color=PRIMARY)
     ax.set_xlim(0, 100)
     
@@ -145,7 +146,7 @@ def create_quadrant_plot(gap_results):
     
     ax.set_xlabel('\nKnowledge Gap Size (% answering incorrectly)', fontsize=11)
     ax.set_ylabel('Impact on Debt Distress (Risk Ratio)\n', fontsize=11)
-    ax.set_title('Intervention Priority Matrix\nWhere to Focus Financial Education Efforts', 
+    ax.set_title('Intervention Priority Matrix\nPlaceholder Values, Not Analysis or Survey Results',
                  fontsize=12, fontweight='bold', color=PRIMARY)
     
     plt.colorbar(scatter, label='Risk Ratio')
@@ -178,7 +179,7 @@ def create_executive_summary_slide(gap_results):
     ax1.set_yticks(range(3))
     ax1.set_yticklabels(top3['Knowledge Area'])
     ax1.set_xlabel('Risk Ratio')
-    ax1.set_title('Top 3 Priority\nKnowledge Gaps', fontweight='bold', color=PRIMARY)
+    ax1.set_title('Top 3 Ratios\n(Placeholder Values)', fontweight='bold', color=PRIMARY)
     for bar, val in zip(bars, top3['Risk Ratio']):
         ax1.text(val + 0.02, bar.get_y() + bar.get_height()/2, 
                 f'{val:.2f}x', va='center', fontsize=10)
@@ -191,7 +192,7 @@ def create_executive_summary_slide(gap_results):
             autopct='%1.0f%%',
             startangle=90,
             explode=[0.05, 0])
-    ax2.set_title('Average Financial\nKnowledge Score', fontweight='bold', color=PRIMARY)
+    ax2.set_title('Average Score\n(Placeholder Values)', fontweight='bold', color=PRIMARY)
     
     # Panel 3: Key Insight Box
     ax3 = axes[2]
@@ -199,26 +200,27 @@ def create_executive_summary_slide(gap_results):
     
     top_gap = gap_results.iloc[0]
     insight_text = f"""
-KEY FINDING
+PLACEHOLDER VALUES
 
-People who lack knowledge about
-{top_gap['Knowledge Area']} are 
-{top_gap['Risk Ratio']:.1f}x more likely to 
-experience debt distress.
+In this layout demo, the distress rate
+for wrong answers on
+{top_gap['Knowledge Area']} is
+{top_gap['Risk Ratio']:.1f}x the rate for right answers.
 
-Only {top_gap['% Correct']:.0f}% of Americans
-answer this correctly.
+{top_gap['% Correct']:.0f}% answer this correctly.
 
-RECOMMENDATION:
-Prioritize education on
+Highest ratios:
 {', '.join(gap_results.head(3)['Knowledge Area'].tolist())}
+
+Not analysis output or
+survey responses.
 """
     ax3.text(0.1, 0.5, insight_text, fontsize=11, 
              verticalalignment='center',
              bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.3))
-    ax3.set_title('Actionable Insight', fontweight='bold', color=PRIMARY)
+    ax3.set_title('How to Read This', fontweight='bold', color=PRIMARY)
     
-    plt.suptitle('Financial Literacy-Debt Nexus: Executive Summary', 
+    plt.suptitle('Financial Literacy-Debt Nexus: Layout Demonstration (Placeholder Values)',
                  fontsize=14, fontweight='bold', y=1.02, color=PRIMARY)
     plt.tight_layout()
     plt.savefig('viz_executive_summary.png', dpi=300, bbox_inches='tight')
@@ -228,18 +230,18 @@ Prioritize education on
 def main():
     """Generate all visualizations."""
     print("="*60)
-    print("GENERATING VISUALIZATIONS")
+    print("GENERATING DEMONSTRATION CHARTS (PLACEHOLDER VALUES)")
     print("="*60)
     
-    # Try to load results from analysis
+    # Load chart values (the committed file holds placeholders)
     try:
         gap_results = pd.read_csv('knowledge_gap_analysis.csv')
-        print(f"Loaded knowledge gap analysis ({len(gap_results)} knowledge areas)")
+        print(f"Loaded knowledge_gap_analysis.csv: the committed file holds placeholder values, not analysis output ({len(gap_results)} knowledge areas)")
     except FileNotFoundError:
-        print("ERROR: Run financial_literacy_analysis.py first!")
-        print("Creating sample data for demonstration...")
+        print("knowledge_gap_analysis.csv not found.")
+        print("Using hard-coded placeholder values, not analysis output or survey data...")
         
-        # Create sample data for demonstration
+        # Hard-coded placeholder values, not analysis output
         gap_results = pd.DataFrame({
             'Knowledge Area': ['Compound Interest', 'Inflation', 'Bond Prices', 
                               'Mortgage Terms', 'Risk Diversification', 'Stock Knowledge', 'Numeracy'],
@@ -251,7 +253,7 @@ def main():
         })
         gap_results = gap_results.sort_values('Risk Ratio', ascending=False)
         gap_results.to_csv('knowledge_gap_analysis.csv', index=False)
-        print("Sample data created!")
+        print("Placeholder file created.")
     
     try:
         state_results = pd.read_csv('state_analysis.csv', index_col=0)
@@ -267,7 +269,7 @@ def main():
     create_state_map_data(state_results)
     
     print("\n" + "="*60)
-    print("ALL VISUALIZATIONS GENERATED!")
+    print("CHARTS SAVED: PLACEHOLDER VALUES, NOT FINDINGS")
     print("="*60)
     print("\nOutput files:")
     print("  - viz_knowledge_gap_heatmap.png")

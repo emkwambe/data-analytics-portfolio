@@ -5,9 +5,11 @@
 **Target Timeline:** 1-2 days per project  
 **Purpose:** Demonstrate analytics, product thinking, and domain expertise for fintech roles
 
+> **Status:** This is the original plan, not a record of what was built. The published results for all three projects use generated data. None of the datasets below was used to produce them, and some planned deliverables were not built. See each project's README for the data and methods actually used.
+
 ---
 
-## Quick Reference: All Data Sources (Verified & Free)
+## Quick Reference: Planned Data Sources (Not Used in Published Results)
 
 | Dataset | Project | Download Link | Format |
 |---------|---------|---------------|--------|
@@ -24,7 +26,7 @@
 # PROJECT 1: Subscription Fatigue Index
 
 ## The Hook
-Americans average 6+ recurring subscriptions. At what point does subscription saturation predict payment delinquency or financial stress?
+At what point does subscription saturation predict payment delinquency or financial stress?
 
 ## Business Relevance to Mastercard
 - Card issuers need to understand subscription load impact on payment behavior
@@ -33,7 +35,7 @@ Americans average 6+ recurring subscriptions. At what point does subscription sa
 
 ## Data Sources
 
-### Primary: BLS Consumer Expenditure Survey (PUMD)
+### Planned primary source: BLS Consumer Expenditure Survey (PUMD)
 **Download:** https://www.bls.gov/cex/pumd_data.htm
 
 Key variables to extract:
@@ -45,7 +47,7 @@ Key variables to extract:
 - `CABLSVC` - Cable/internet service
 - Total income and expenditure data
 
-### Secondary: CFPB Complaints (Credit Card Late Payments)
+### Planned secondary source: CFPB Complaints (Credit Card Late Payments)
 **Download:** https://www.consumerfinance.gov/data-research/consumer-complaints/
 
 Filter for:
@@ -95,8 +97,10 @@ Which *specific* financial literacy gaps most predict problematic debt? Not just
 
 ## Data Sources
 
-### Primary: FINRA NFCS 2024 (25,000+ respondents)
+### Planned primary source: FINRA NFCS 2024
 **Download:** https://finrafoundation.org/nfcs-data-and-downloads
+
+**Survey size:** 25,539 U.S. adults, per the FINRA Foundation's [2024 State-by-State Survey Methodology](https://www.finrafoundation.org/sites/finrafoundation/files/2025-07/NFCS-2024-State-by-State-Methodology.pdf). This describes the survey, not data used in this repository.
 
 Click "2024 State-by-State Survey" → "Data & Data Info" to download ZIP file containing:
 - CSV dataset
@@ -137,7 +141,7 @@ Click "2024 State-by-State Survey" → "Data & Data Info" to download ZIP file c
 | A4A | Education |
 | A41 | Gender |
 
-### Secondary: CFPB Complaint Database
+### Planned secondary source: CFPB Complaint Database
 **Download:** https://www.consumerfinance.gov/data-research/consumer-complaints/
 
 Use for geographic correlation analysis of complaint patterns vs literacy levels.
@@ -206,7 +210,7 @@ Can B2B payment timing predict local economic health 60-90 days ahead of traditi
 
 ## Data Sources
 
-### Primary: Census Small Business Pulse Survey
+### Planned primary source: Census Small Business Pulse Survey
 **Download:** https://portal.census.gov/pulse/data/
 
 Select "Download Data" and filter by:
@@ -221,7 +225,7 @@ Key variables:
 - Payment delays experienced
 - Credit application status
 
-### Secondary: Federal Reserve Small Business Credit Survey
+### Planned secondary source: Federal Reserve Small Business Credit Survey
 **Download:** https://www.fedsmallbusiness.org/reports/survey/2025/2025-report-on-employer-firms
 
 Key metrics:
@@ -230,7 +234,7 @@ Key metrics:
 - Financial challenges reported
 - Revenue and employment trends
 
-### Validation: BLS Employment Data
+### Planned validation source: BLS Employment Data
 **Download:** https://www.bls.gov/data/
 
 For backtesting the predictive power of your index.
@@ -251,7 +255,7 @@ payment_health = weighted_average([
 
 ### Phase 2: Geographic Aggregation
 - Calculate scores by MSA (Metropolitan Statistical Area)
-- 50 largest MSAs have good sample sizes
+- The Census survey covers the 50 most populous MSAs; the version built here uses 20 generated metro areas instead
 
 ### Phase 3: Leading Indicator Validation
 - Lag your Payment Health Score by 30/60/90 days

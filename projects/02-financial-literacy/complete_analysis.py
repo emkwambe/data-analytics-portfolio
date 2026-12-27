@@ -2,11 +2,15 @@
 ================================================================================
 FINANCIAL LITERACY-DEBT NEXUS: COMPLETE ANALYSIS
 ================================================================================
-Identifies which specific financial knowledge gaps most predict debt distress.
+Demonstrates how to compare which financial knowledge gaps relate to debt distress.
 
 This script runs end-to-end with either:
-1. Real FINRA NFCS 2024 data (download from finrafoundation.org)
-2. Realistic sample data (auto-generated if real data not found)
+1. Generated data (the default, and the source of all published results). The
+   FINRA NFCS 2024 is a design reference; no survey responses are included.
+2. The real NFCS 2024 file, if you download it from finrafoundation.org
+
+The generator raises debt distress for each wrong answer, so the ratios it
+produces reflect built-in assumptions, not findings about real people.
 
 Author: Eddy Mkwambe
 Portfolio Project for Analytics/Product Roles
@@ -47,8 +51,8 @@ KNOWLEDGE_QUESTIONS = {
         'name': 'Compound Interest',
         'question': 'Suppose you had $100 in a savings account earning 2% per year. After 5 years, how much would you have?',
         'correct': 1,  # More than $102
-        'difficulty': 0.35,  # ~35% get this right nationally
-        'debt_impact': 0.15  # Strong impact on debt behavior
+        'difficulty': 0.35,  # Assumed share answering correctly
+        'debt_impact': 0.15  # Assumed effect on debt distress
     },
     'M7': {
         'name': 'Inflation',
@@ -102,17 +106,17 @@ STATES = ['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
           'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY', 'DC']
 
 # ============================================================================
-# DATA GENERATION (Realistic Sample Data)
+# DATA GENERATION (Assumption-Based Sample Data)
 # ============================================================================
 
 def generate_sample_data(n=SAMPLE_SIZE):
     """
-    Generate realistic sample data based on published NFCS statistics.
-    This creates data with realistic correlations between knowledge and debt.
+    Generate sample data modeled on the NFCS questionnaire.
+    The link between knowledge and debt is a built-in assumption.
     """
     print("="*70)
-    print("GENERATING REALISTIC SAMPLE DATA")
-    print("Based on published NFCS 2024 statistics")
+    print("GENERATING SAMPLE DATA")
+    print("Modeled on the NFCS 2024 questionnaire; no survey responses used")
     print("="*70)
     
     data = []
@@ -135,13 +139,13 @@ def generate_sample_data(n=SAMPLE_SIZE):
         # State
         state = np.random.choice(STATES)
         
-        # Generate knowledge scores with realistic correlations
+        # Generate knowledge scores with assumed correlations
         # Higher education = higher knowledge, but with variation
         knowledge_boost = (education - 2) * 0.15 + (income - 4) * 0.05
         
         knowledge = {}
         for var, info in KNOWLEDGE_QUESTIONS.items():
-            # Base probability from national statistics
+            # Assumed base probability
             base_prob = info['difficulty']
             # Adjust for demographics
             adj_prob = base_prob + knowledge_boost + np.random.normal(0, 0.1)
@@ -328,7 +332,7 @@ def analyze_knowledge_gaps(df):
     
     for i, row in results_df.iterrows():
         print(f"\n{row['Knowledge Area']} ({row['Variable']})")
-        print(f"  National accuracy: {row['% Correct']:.0f}% answer correctly")
+        print(f"  Accuracy in this dataset: {row['% Correct']:.0f}% answer correctly")
         print(f"  Distress if WRONG: {row['Distress Rate (Wrong)']:.1f}%")
         print(f"  Distress if RIGHT: {row['Distress Rate (Right)']:.1f}%")
         print(f"  RISK RATIO: {row['Risk Ratio']:.2f}x more likely to be distressed if wrong")
@@ -599,14 +603,13 @@ def generate_intervention_recommendations(gap_results):
     avg_impact = top3['Risk Ratio'].mean()
     
     print(f"""
-    Key Finding:
-    Addressing the top 3 knowledge gaps could significantly reduce debt distress.
+    Summary (with generated data, these reflect built-in assumptions):
     
-    - Top 3 gaps affect {avg_gap:.0f}% of the population on average
-    - People with these gaps are {avg_impact:.1f}x more likely to experience debt distress
+    - Top 3 gaps affect {avg_gap:.0f}% of records on average
+    - Records with these gaps show debt distress {avg_impact:.1f}x as often
     - Focus areas: {', '.join(top3['Knowledge Area'].tolist())}
     
-    Business Application (Mastercard):
+    Possible Applications, if Validated on Real Data (Mastercard):
     - Financial education content targeting these specific gaps
     - Credit product features that help customers understand these concepts
     - Risk assessment incorporating financial literacy signals
@@ -679,16 +682,16 @@ def main():
     top_gap = gap_results.iloc[0]
     print(f"""
     ╔═══════════════════════════════════════════════════════════════════╗
-    ║  KEY FINDING                                                       ║
+    ║  SUMMARY                                                           ║
     ╠═══════════════════════════════════════════════════════════════════╣
     ║                                                                    ║
-    ║  People who lack knowledge about {top_gap['Knowledge Area']:17s}            ║
-    ║  are {top_gap['Risk Ratio']:.2f}x MORE LIKELY to experience debt distress.       ║
+    ║  In this dataset, records with a wrong {top_gap['Knowledge Area']:17s}      ║
+    ║  answer show debt distress {top_gap['Risk Ratio']:.2f}x as often as the rest.        ║
     ║                                                                    ║
-    ║  Only {top_gap['% Correct']:.0f}% of Americans answer this correctly.               ║
+    ║  {top_gap['% Correct']:.0f}% of records answer this correctly.                         ║
     ║                                                                    ║
-    ║  RECOMMENDATION: Prioritize education on compound interest,       ║
-    ║  bond prices, and risk diversification for maximum impact.        ║
+    ║  With generated data, these figures reflect built-in assumptions.  ║
+    ║  They are not findings about real people.                          ║
     ║                                                                    ║
     ╚═══════════════════════════════════════════════════════════════════╝
     """)
